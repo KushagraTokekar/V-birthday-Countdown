@@ -26,3 +26,10 @@ npm install
 npm run dev
 npm run build
 ```
+
+## Deploying to Vercel
+
+This project includes [`vercel.json`](vercel.json) configured for Vite static builds (`dist`).
+
+- **Option 1 (GitHub + Vercel Dashboard)**: Push this repository to GitHub, import it in Vercel (Framework Preset: **Vite**, Build Command: `npm run build`, Output Directory: `dist`), and deploy.
+- **Option 2 (Vercel CLI)**: Run `npx vercel --prod` from the project root.
