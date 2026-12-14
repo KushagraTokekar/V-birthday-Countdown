@@ -1,0 +1,222 @@
+.blueprint-stage {
+  position: relative;
+  --stage-max-h: 48dvh;
+  width: 100%;
+  max-height: var(--stage-max-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), filter 1.8s ease;
+}
+
+.blueprint-stage.is-celebrating {
+  transform: scale(1.03);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.blueprint-frame {
+  position: relative;
+  aspect-ratio: var(--photo-ratio, 16 / 9);
+  width: min(84vw, 940px, calc(var(--stage-max-h) * var(--photo-ratio-num, 1.7778)));
+  max-height: var(--stage-max-h);
+  height: auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 80px rgba(24, 18, 38, 0.42),
+    0 0 90px rgba(245, 185, 156, 0.16);
+}
+
+.blueprint-base-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #2a2344 0%, #1b162d 100%);
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.blueprint-stage.phase-1 .blueprint-base-layer,
+.blueprint-stage.phase-2 .blueprint-base-layer,
+.blueprint-stage.phase-3 .blueprint-base-layer,
+.blueprint-stage.phase-4 .blueprint-base-layer {
+  opacity: 0.94;
+}
+
+.blueprint-stage.phase-5 .blueprint-base-layer {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.blueprint-sobel-canvas,
+.blueprint-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.blueprint-tech-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 228, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 228, 199, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.45;
+  transition: opacity 0.8s ease;
+}
+
+.blueprint-stage.phase-2 .blueprint-tech-grid,
+.blueprint-stage.phase-3 .blueprint-tech-grid {
+  opacity: 0.85;
+}
+
+/* SVG Contour Wireframe Tracing */
+.blueprint-wireframe-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.blueprint-stage.phase-2 .blueprint-wireframe-svg,
+.blueprint-stage.phase-3 .blueprint-wireframe-svg,
+.blueprint-stage.phase-4 .blueprint-wireframe-svg {
+  opacity: 1;
+}
+
+.blueprint-stage.phase-5 .blueprint-wireframe-svg {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.wire-trace {
+  fill: none;
+  stroke: rgba(244, 228, 199, 0.42);
+  stroke-width: 1.1;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wire-trace--axis {
+  stroke: rgba(185, 169, 216, 0.28);
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 0;
+}
+
+.wire-trace--contour {
+  stroke: rgba(245, 185, 156, 0.56);
+  stroke-width: 1.4;
+}
+
+.blueprint-stage.phase-2 .wire-trace,
+.blueprint-stage.phase-3 .wire-trace,
+.blueprint-stage.phase-4 .wire-trace {
+  stroke-dashoffset: 0;
+}
+
+/* Revealed Original Photograph */
+.photo-reveal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.photo-reveal-layer.is-loaded {
+  opacity: 1;
+}
+
+.main-memory-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: contrast(1.03) saturate(1.06) brightness(0.98);
+}
+
+.photo-sunset-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(81, 70, 111, 0.14) 0%,
+      rgba(245, 185, 156, 0.10) 48%,
+      rgba(244, 228, 199, 0.16) 100%
+    ),
+    radial-gradient(
+      circle at 74% 24%,
+      rgba(255, 249, 241, 0.18),
+      transparent 55%
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Golden Scanning Beam */
+.golden-scan-beam {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: 68px;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 185, 156, 0.25) 28%,
+    rgba(255, 249, 241, 0.94) 50%,
+    rgba(216, 180, 119, 0.38) 70%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 32px rgba(255, 249, 241, 0.72),
+    0 0 64px rgba(245, 185, 156, 0.55);
+  filter: blur(0.6px);
+  animation: shimmerBeam 0.8s ease-in-out infinite;
+}
+
+/* Soft Atmospheric Feathering */
+.blueprint-feather-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 28px;
+  box-shadow:
+    inset 0 0 46px 14px rgba(48, 38, 72, 0.42),
+    inset 0 0 18px 2px rgba(244, 228, 199, 0.18);
+}
+
+@media (max-width: 900px) {
+  .blueprint-stage {
+    --stage-max-h: 38dvh;
+  }
+
+  .blueprint-frame {
+    width: min(92vw, calc(var(--stage-max-h) * var(--photo-ratio-num, 1.7778)));
+  }
+}
+
+@media (max-width: 640px) {
+  .blueprint-stage {
+    --stage-max-h: 33dvh;
+  }
+
+  .blueprint-frame {
+    width: min(92vw, calc(var(--stage-max-h) * var(--photo-ratio-num, 1.7778)));
+    border-radius: 20px;
+  }
+
+  .blueprint-feather-mask {
+    border-radius: 20px;
+  }
+}

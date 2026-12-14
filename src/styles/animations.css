@@ -1,0 +1,105 @@
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -1%); }
+  60% { transform: translate(-1%, -2%); }
+  80% { transform: translate(1%, 2%); }
+}
+
+@keyframes cloudDriftSlow {
+  0% { transform: translate3d(-6%, 0, 0); }
+  50% { transform: translate3d(6%, -1.5%, 0); }
+  100% { transform: translate3d(-6%, 0, 0); }
+}
+
+@keyframes cloudDriftMedium {
+  0% { transform: translate3d(8%, 0, 0); }
+  50% { transform: translate3d(-8%, 1.2%, 0); }
+  100% { transform: translate3d(8%, 0, 0); }
+}
+
+@keyframes cloudSweepTransition {
+  0% { transform: translate3d(-35%, 0, 0) scale(1.1); opacity: 0; }
+  35% { opacity: 0.85; }
+  100% { transform: translate3d(35%, 0, 0) scale(1.25); opacity: 0; }
+}
+
+@keyframes soundBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(244, 228, 199, 0.25), inset 0 0 18px rgba(255, 249, 241, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(245, 185, 156, 0.45), inset 0 0 24px rgba(255, 249, 241, 0.26);
+  }
+}
+
+@keyframes shimmerBeam {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes messageFloatIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes messageFloatOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    filter: blur(4px);
+  }
+}
+
+/* Native dialog entrance */
+dialog.photo-lightbox[open] {
+  animation: lightboxIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+dialog.photo-lightbox::backdrop {
+  background: rgba(20, 15, 32, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: backdropFade 0.32s ease forwards;
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-layer {
+    animation: none !important;
+  }
+}

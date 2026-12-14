@@ -1,0 +1,66 @@
+.cloud-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  transition: filter 2s ease, opacity 1.6s ease;
+}
+
+.cloud-parallax-wrap {
+  position: absolute;
+  inset: -8%;
+  will-change: transform;
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  width: 130%;
+  left: -15%;
+}
+
+.cloud-layer--back {
+  background:
+    radial-gradient(ellipse 42% 18% at 18% 26%, rgba(185, 169, 216, 0.34), transparent 72%),
+    radial-gradient(ellipse 48% 22% at 72% 22%, rgba(244, 228, 199, 0.3), transparent 70%),
+    radial-gradient(ellipse 55% 24% at 45% 78%, rgba(245, 185, 156, 0.36), transparent 75%),
+    radial-gradient(ellipse 40% 20% at 86% 68%, rgba(185, 169, 216, 0.28), transparent 70%);
+  filter: blur(28px);
+  animation: cloudDriftSlow 46s ease-in-out infinite;
+}
+
+.cloud-layer--mid {
+  background:
+    radial-gradient(ellipse 36% 16% at 26% 36%, rgba(255, 249, 241, 0.34), transparent 68%),
+    radial-gradient(ellipse 44% 19% at 68% 40%, rgba(245, 185, 156, 0.32), transparent 72%),
+    radial-gradient(ellipse 38% 15% at 14% 72%, rgba(244, 228, 199, 0.36), transparent 70%),
+    radial-gradient(ellipse 46% 18% at 82% 82%, rgba(255, 249, 241, 0.28), transparent 72%);
+  filter: blur(22px);
+  animation: cloudDriftMedium 34s ease-in-out infinite;
+}
+
+.cloud-layer--front {
+  background:
+    radial-gradient(ellipse 32% 12% at 22% 88%, rgba(255, 249, 241, 0.42), transparent 68%),
+    radial-gradient(ellipse 38% 14% at 54% 92%, rgba(244, 228, 199, 0.38), transparent 72%),
+    radial-gradient(ellipse 34% 13% at 84% 87%, rgba(245, 185, 156, 0.38), transparent 68%),
+    radial-gradient(ellipse 28% 11% at 78% 15%, rgba(255, 249, 241, 0.28), transparent 65%);
+  filter: blur(18px);
+  animation: cloudDriftSlow 26s ease-in-out infinite reverse;
+}
+
+.cloud-stage.is-celebrating .cloud-layer--mid,
+.cloud-stage.is-celebrating .cloud-layer--front {
+  filter: blur(20px) brightness(1.22);
+}
+
+.cloud-sweep-veil {
+  position: fixed;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 50% 45% at 30% 45%, rgba(255, 249, 241, 0.62), transparent 72%),
+    radial-gradient(ellipse 55% 42% at 65% 55%, rgba(244, 228, 199, 0.52), transparent 75%);
+  filter: blur(34px);
+  animation: cloudSweepTransition 2.2s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
